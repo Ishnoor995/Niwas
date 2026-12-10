@@ -1,0 +1,420 @@
+@import "tailwindcss";
+
+/* Niwas — Dark Architectural Luxury & 3D Slideshow Theme */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  /* Dark Obsidian & Misty Pine Palette */
+  --color-primary: #F4F5F3;
+  --color-primary-light: #FFFFFF;
+  --color-primary-dark: #D4DAD6;
+  --color-accent: #2DD4BF;
+  --color-accent-light: #5EEAD4;
+  --color-accent-dark: #0F766E;
+
+  /* Strict Verification Semantic Colors (Luminous on Dark Glass) */
+  --color-verified: #34D399;
+  --color-verified-light: rgba(16, 185, 129, 0.14);
+  --color-pending: #FBBF24;
+  --color-pending-light: rgba(245, 158, 11, 0.14);
+  --color-failed: #F87171;
+  --color-failed-light: rgba(239, 68, 68, 0.14);
+
+  /* Obsidian Glass Surfaces */
+  --color-surface: #0B0E0D;
+  --color-stone: #141A17;
+  --color-card: #121715;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  /* Ink Typography Scale */
+  --color-text: #F4F5F3;
+  --color-text-secondary: #A1ABA5;
+  --color-text-muted: #6E7872;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+::selection {
+  color: #0B0E0D;
+  background: #34D399;
+}
+
+/* Misty Atmospheric Section Glow */
+.mist-glow {
+  background-image: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(74, 114, 93, 0.24), transparent 72%);
+}
+
+/* Luminous Horizontal Divider Line */
+.glow-hairline {
+  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.4) 35%, rgba(244, 245, 243, 0.45) 50%, rgba(45, 212, 191, 0.35) 65%, transparent 100%);
+}
+
+/* Frosted Architectural Card */
+.glass-panel {
+  background: rgba(20, 26, 23, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* 3D Spatial Utilities */
+.perspective-hero {
+  perspective: 1600px;
+}
+
+.perspective-card {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Cursor-Reactive Ambient Spotlight Card */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 211, 153, 0.16),
+    rgba(45, 212, 191, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.glow-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  opacity: 0.35;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.6), rgba(244, 245, 243, 0.55), transparent);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover::after {
+  opacity: 0.95;
+}
+
+.glow-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.85), 0 0 38px -10px rgba(52, 211, 153, 0.18);
+}
+
+/* Leaflet Dark Architectural Styling */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #0F1412;
+  font-family: var(--font-sans);
+}
+
+.dark-map-tiles .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(25%);
+}
+
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55) !important;
+}
+
+.leaflet-bar a {
+  background-color: rgba(18, 23, 21, 0.92) !important;
+  color: #F4F5F3 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: rgba(32, 42, 38, 0.96) !important;
+  color: #34D399 !important;
+}
+
+.leaflet-bar a:last-child {
+  border-bottom: none !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0E0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageSlideEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideImageSwap {
+  from {
+    opacity: 0.35;
+    transform: perspective(1200px) scale(1.045) translateZ(20px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) scale(1) translateZ(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.4%, -0.8%, 0);
+  }
+}
+
+@keyframes auroraFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.12);
+    opacity: 0.72;
+  }
+}
+
+@keyframes auroraFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-24px, 22px, 0) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-page-slide {
+  animation: pageSlideEnter 0.3s ease-out;
+}
+
+.animate-slide-swap {
+  animation: slideImageSwap 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 15s ease-out infinite alternate;
+}
+
+.animate-aurora {
+  animation: auroraFloat 11s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: auroraFloatReverse 14s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 20s linear infinite;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress var(--slide-duration, 5500ms) linear forwards;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Scroll-Triggered 3D Slide Chapter Reveals */
+.slide-chapter {
+  opacity: 0;
+  transform: perspective(1400px) translateY(38px) rotateX(4.5deg) scale(0.978);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.slide-chapter.is-visible {
+  opacity: 1;
+  transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Property Card Dark Hover + 3D Spotlight */
+.property-card {
+  position: relative;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+  transform-style: preserve-3d;
+}
+
+.property-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.78), 0 0 36px -10px rgba(52, 211, 153, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-page-slide,
+  .animate-slide-swap,
+  .animate-ken-burns,
+  .animate-aurora,
+  .animate-aurora-reverse,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-slide-progress {
+    animation: none !important;
+  }
+  .slide-chapter,
+  .slide-chapter.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
